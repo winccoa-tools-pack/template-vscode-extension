@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/repository.settings.yml"
       - ".github/rulesets/**"
+      - ".github/actions/event-policies/**"
   workflow_dispatch:
     inputs:
       mode:

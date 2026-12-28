@@ -152,6 +152,7 @@ This template can apply repository settings + rulesets from YAML:
 - Source of truth:
   - `.github/repository.settings.yml`
   - `.github/rulesets/*.yml`
+  - `.github/actions/event-policies/*.json` for scoped Actions event policies
 - Workflow:
   - `.github/workflows/apply-settings-and-rulesets.yml`
 
@@ -160,6 +161,10 @@ To apply settings/rulesets, provide an admin-capable token:
 - Secret: `REPO_ADMIN_TOKEN`
   - Classic PAT: scope `repo` (and authorize SSO if required)
   - Fine-grained PAT: repository access + **Administration: Read and write**
+
+  Use the workflow's `dry-run` mode to validate and print event policies before
+  applying them. The PR activity exception applies only to its workflow in public
+  repositories; actor policies remain separate.
 
 ---
 
